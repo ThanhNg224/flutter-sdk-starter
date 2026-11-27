@@ -1,4 +1,4 @@
-# FlutterSdkBase
+# Flutter SDK Starter
 
 A Flutter SDK package with an independent example host. Hosts consume the explicit public barrels; `lib/src/` remains implementation detail.
 
