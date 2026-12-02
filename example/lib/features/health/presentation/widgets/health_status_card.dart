@@ -1,7 +1,7 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sdk_base_example/core/error/app_error_copy.dart';
 import 'package:flutter_sdk_base_example/features/health/domain/models/health_snapshot.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Renders the current Health request state without owning feature state.
 final class HealthStatusCard extends StatelessWidget {

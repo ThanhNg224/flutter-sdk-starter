@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sdk_base_example/features/health/presentation/controllers/health_controller.dart';
 import 'package:flutter_sdk_base_example/features/health/domain/models/health_snapshot.dart';
 import 'package:flutter_sdk_base_example/features/health/presentation/widgets/health_status_card.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays the Health feature and delegates work to its controller.
 final class HealthPage extends ConsumerWidget {

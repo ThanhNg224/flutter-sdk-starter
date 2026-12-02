@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Host-owned theme for the reference application.
 abstract final class AppTheme {

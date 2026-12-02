@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sdk_base_example/app/app.dart';
 import 'package:flutter_sdk_base_example/app/providers/app_providers.dart';

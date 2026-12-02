@@ -1,6 +1,6 @@
 import 'dart:ui';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter_sdk_base_example/core/observability/app_observability.dart';
 
 /// Installs and restores safe framework error-reporting bindings.

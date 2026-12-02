@@ -75,7 +75,11 @@ Format:
 1. **Rebase First:** Luôn `git fetch && git rebase origin/develop` trước khi mở PR để giữ git graph tuyến tính, tránh merge commit thừa.
 2. **Squash Merge:** Khuyến nghị squash commit khi merge `feature/*` vào `develop` để giữ lịch sử develop sạch.
 3. **NO Co-author Metadata:** Không đính kèm co-author (`Co-authored-by: ...`) vào commit message.
-4. **Pre-PR Checklist:**
+4. **Dependabot:** Bot vẫn mở PR cập nhật dependency. Chỉ merge thủ công khi
+   cả package gates và packaged consumer Android/iOS đều xanh trên commit mới
+   nhất của PR. Không bật lại auto-merge trước khi các kiểm tra đó được cấu hình
+   là bắt buộc trên `main`.
+5. **Pre-PR Checklist:**
    - [ ] Commit đủ các file intended cho PR/release trước artifact gate.
    - [ ] `make verify` chạy thành công (0 lint issues, tests pass 100%).
    - [ ] `make ci` chạy thành công.
