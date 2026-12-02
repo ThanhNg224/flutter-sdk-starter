@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:material_ui/material_ui.dart';
 
 /// Displays one read-only host diagnostic value.
 final class DiagnosticTile extends StatelessWidget {
