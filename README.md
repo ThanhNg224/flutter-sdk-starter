@@ -10,12 +10,25 @@ Use Python 3.12+ and the existing SDK support contract:
 | :--- | :--- | :--- |
 | **Dart** | `>=3.13.0 <4.0.0` | Strict language contract |
 | **Flutter** | `>=3.47.0` | Foundation only |
-| **Android** | API 24+ | Fully validated |
-| **iOS** | 15.0+ | Fully validated |
+| **Android** | API 24+ | Packaged example built in CI |
+| **iOS** | 15.0+ | Packaged example built in CI |
 
 *Web and desktop targets may compile, but are untested and unsupported in this base.*
 
 The example's Android build requires JDK 17 and Android SDK tools; iOS builds require the native Apple toolchain.
+
+## Quick Start
+
+From the root of a fresh clone, check the SDK, then run its example on a selected device or emulator:
+
+```bash
+make pub-get
+make verify
+cd example
+flutter run
+```
+
+To start your own SDK, follow [Initialize](#initialize).
 
 ## Initialize
 
@@ -39,6 +52,13 @@ Choose the risk level in [Verification](docs/VERIFICATION.md). Local verificatio
 ## Run the example
 
 Run `flutter run` from `example/` on an Android/iOS device or emulator. Use `make example-build` for an Android debug build, defaulting to the device's arm64 ABI. The host integration and usage examples are retained in [Architecture](docs/ARCHITECTURE.md#installation).
+
+## What CI checks
+
+On PRs and pushes to `main` or `develop`, [GitHub Actions](.github/workflows/ci.yml) verifies
+package quality and builds standalone Android and iOS consumers from a package archive on
+Flutter 3.47.0 and stable. These jobs check integration and compilation, not physical-device
+behavior. A manual run with `initializer_build` also checks the renamed template on stable.
 
 ## Further reading
 
