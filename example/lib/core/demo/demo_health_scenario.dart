@@ -5,4 +5,7 @@ enum DemoHealthScenario {
 
   /// Returns an HTTP 401 response.
   unauthorized,
+
+  /// Simulates a transport timeout without using the network.
+  timeout,
 }

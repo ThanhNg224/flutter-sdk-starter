@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter_sdk_base/flutter_sdk_base.dart';
 import 'package:flutter_sdk_base/flutter_sdk_base_testing.dart';
 import 'package:flutter_sdk_base_example/core/demo/demo_health_scenario.dart';
@@ -22,6 +24,8 @@ final class DemoSdkHttpTransport implements SdkHttpTransport {
         _delegate.enqueueJson('{"status":"ok"}');
       case DemoHealthScenario.unauthorized:
         _delegate.enqueueJson('{}', statusCode: 401);
+      case DemoHealthScenario.timeout:
+        _delegate.enqueueError(TimeoutException('Simulated demo timeout'));
     }
     return _delegate.open(request);
   }
