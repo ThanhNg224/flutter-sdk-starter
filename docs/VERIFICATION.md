@@ -41,3 +41,9 @@ Every PR runs this rename smoke without a native build. `python3 scripts/smoke_i
 For level 0, run `git diff --check`, resolve changed document links, and probe relevant patterns with `git -c core.excludesFile=/dev/null check-ignore --no-index -v <path>` and `git check-attr text eol -- <path>`. Ignore probes may return no match for intentionally trackable templates.
 
 A successful rename smoke proves the asserted identities and structure only. Build/check mode additionally proves the listed compiler/build tasks, not installation or runtime/device behavior. Local success does not prove remote CI or branch-protection enforcement. Report exact commands, results, and skipped gates with their reason.
+
+## Example UI acceptance
+
+`make example-test` runs `example/test/app/host_ux_test.dart` as part of the existing gate. It exercises the offline 401, timeout and healthy transitions, then checks the action on a 320 dp Vietnamese dark surface with 200% text.
+
+For visual changes, additionally capture the Health and Diagnostics surfaces from a running example at narrow and tablet widths, with system light and dark themes. Check that the last action is reachable with large text, and that TalkBack or VoiceOver announces health changes without reading diagnostics or simulated statuses as live network data. The widget gate and packaged builds do not replace those runtime checks.
