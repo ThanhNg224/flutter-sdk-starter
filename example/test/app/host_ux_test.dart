@@ -1,8 +1,8 @@
-import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sdk_base_example/app/app.dart';
 import 'package:flutter_sdk_base_example/core/demo/demo_health_scenario.dart';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:material_ui/material_ui.dart';
 
 void main() {
   testWidgets(
@@ -58,12 +58,12 @@ void main() {
     (WidgetTester tester) async {
       tester.view.devicePixelRatio = 1;
       tester.view.physicalSize = const Size(320, 568);
-      tester.platformDispatcher.localeTestValue = const Locale('vi');
+      tester.platformDispatcher.localesTestValue = const <Locale>[Locale('vi')];
       tester.platformDispatcher.platformBrightnessTestValue = Brightness.dark;
       tester.platformDispatcher.textScaleFactorTestValue = 2;
       addTearDown(tester.view.resetDevicePixelRatio);
       addTearDown(tester.view.resetPhysicalSize);
-      addTearDown(tester.platformDispatcher.clearLocaleTestValue);
+      addTearDown(tester.platformDispatcher.clearLocalesTestValue);
       addTearDown(tester.platformDispatcher.clearPlatformBrightnessTestValue);
       addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
 
