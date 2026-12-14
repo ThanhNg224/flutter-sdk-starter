@@ -96,7 +96,7 @@ final class DemoHealthScenarioProvider
   }
 }
 
-String _$demoHealthScenarioHash() => r'3e3cc786a359f5709e13562c22c9d423956e60ce';
+String _$demoHealthScenarioHash() => r'd0ca7297cc2cc7fea519fa734924a16ae9a6abda';
 
 /// Provides the host-only adapter around the SDK's testing transport.
 

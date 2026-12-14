@@ -1,5 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sdk_base/flutter_sdk_base.dart';
 import 'package:flutter_sdk_base_example/core/error/app_error_copy.dart';
+import 'package:flutter_sdk_base_example/core/error/app_failure.dart';
 import 'package:flutter_sdk_base_example/features/health/domain/models/health_snapshot.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -29,7 +31,11 @@ final class HealthStatusCard extends StatelessWidget {
             ],
           );
         },
-        error: (Object error, StackTrace stackTrace) => Text(AppErrorCopy.messageFor(error)),
+        error: (Object error, StackTrace stackTrace) => Text(switch (error) {
+          AppFailure(code: SdkErrorCodes.unauthorized) => 'Simulated error: the API key was rejected.',
+          AppFailure(code: SdkErrorCodes.timeout) => 'Simulated timeout. Try again or choose a different response.',
+          _ => AppErrorCopy.messageFor(error),
+        }),
         loading: () => const Center(child: CircularProgressIndicator()),
       ),
     ),

@@ -10,10 +10,13 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(find.text('SDK health'), findsOneWidget);
+    expect(find.text('Offline demo · No network requests'), findsOneWidget);
     expect(find.text('Check health'), findsOneWidget);
   });
 
-  testWidgets('navigates to Settings from the host shell', (WidgetTester tester) async {
+  testWidgets('navigates to Settings from the host shell', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(const ProviderScope(child: HostApp()));
     await tester.pumpAndSettle();
 
@@ -35,11 +38,15 @@ void main() {
     expect(find.text('Status: ok'), findsOneWidget);
   });
 
-  testWidgets('renders unauthorized error copy from an overridden scenario', (WidgetTester tester) async {
+  testWidgets('renders unauthorized error copy from an overridden scenario', (
+    WidgetTester tester,
+  ) async {
     await tester.pumpWidget(
       ProviderScope(
         overrides: [
-          demoHealthScenarioProvider.overrideWithValue(DemoHealthScenario.unauthorized),
+          demoHealthScenarioProvider.overrideWithValue(
+            DemoHealthScenario.unauthorized,
+          ),
         ],
         child: const HostApp(),
       ),
@@ -49,6 +56,13 @@ void main() {
     await tester.tap(find.text('Check health'));
     await tester.pumpAndSettle();
 
-    expect(find.text('Your API key was rejected.'), findsOneWidget);
+    expect(
+      find.text('Simulated error: the API key was rejected.'),
+      findsOneWidget,
+    );
+    expect(
+      find.text('Choose a different simulated response to continue.'),
+      findsOneWidget,
+    );
   });
 }

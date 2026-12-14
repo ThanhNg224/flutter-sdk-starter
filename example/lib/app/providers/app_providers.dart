@@ -1,4 +1,5 @@
 import 'package:flutter/foundation.dart';
+import 'package:flutter_riverpod/flutter_riverpod.dart' show Notifier, NotifierProvider;
 import 'package:flutter_sdk_base/flutter_sdk_base.dart';
 import 'package:flutter_sdk_base_example/core/config/app_config.dart';
 import 'package:flutter_sdk_base_example/core/demo/demo_health_scenario.dart';
@@ -22,7 +23,21 @@ AppConfig appConfig(Ref ref) => const AppConfig(
 
 /// Provides the response scenario used by the offline demo transport.
 @Riverpod(keepAlive: true)
-DemoHealthScenario demoHealthScenario(Ref ref) => DemoHealthScenario.healthy;
+DemoHealthScenario demoHealthScenario(Ref ref) => ref.watch(demoScenarioSelectionProvider);
+
+/// Holds the selected offline scenario for the lifetime of the demo host.
+final demoScenarioSelectionProvider = NotifierProvider<DemoScenarioSelection, DemoHealthScenario>(
+  DemoScenarioSelection.new,
+);
+
+/// Allows the demo host to switch between deterministic transport outcomes.
+final class DemoScenarioSelection extends Notifier<DemoHealthScenario> {
+  @override
+  DemoHealthScenario build() => DemoHealthScenario.healthy;
+
+  /// Selects the outcome of the next health check.
+  void select(DemoHealthScenario scenario) => state = scenario;
+}
 
 /// Provides the host-only adapter around the SDK's testing transport.
 @Riverpod(keepAlive: true)

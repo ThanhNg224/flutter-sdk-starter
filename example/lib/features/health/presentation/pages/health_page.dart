@@ -1,4 +1,7 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sdk_base_example/app/providers/app_providers.dart';
+import 'package:flutter_sdk_base_example/core/demo/demo_health_scenario.dart';
+import 'package:flutter_sdk_base_example/core/error/app_failure.dart';
 import 'package:flutter_sdk_base_example/features/health/presentation/controllers/health_controller.dart';
 import 'package:flutter_sdk_base_example/features/health/domain/models/health_snapshot.dart';
 import 'package:flutter_sdk_base_example/features/health/presentation/widgets/health_status_card.dart';
@@ -11,7 +14,12 @@ final class HealthPage extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final AsyncValue<HealthSnapshot?> state = ref.watch(healthControllerProvider);
+    final AsyncValue<HealthSnapshot?> state = ref.watch(
+      healthControllerProvider,
+    );
+    final DemoHealthScenario scenario = ref.watch(demoHealthScenarioProvider);
+    final Object? error = state.error;
+    final bool canCheck = !state.isLoading && (error is! AppFailure || error.isRetryable);
 
     return Scaffold(
       appBar: AppBar(title: const Text('SDK health')),
@@ -23,12 +31,53 @@ final class HealthPage extends ConsumerWidget {
               mainAxisSize: MainAxisSize.min,
               crossAxisAlignment: CrossAxisAlignment.stretch,
               children: <Widget>[
+                const Text('Offline demo · No network requests'),
+                const SizedBox(height: 12),
+                const Text('Simulated response'),
+                DropdownButton<DemoHealthScenario>(
+                  isExpanded: true,
+                  value: scenario,
+                  items: const <DropdownMenuItem<DemoHealthScenario>>[
+                    DropdownMenuItem(
+                      value: DemoHealthScenario.healthy,
+                      child: Text('Healthy (200)'),
+                    ),
+                    DropdownMenuItem(
+                      value: DemoHealthScenario.unauthorized,
+                      child: Text('Unauthorized (401)'),
+                    ),
+                    DropdownMenuItem(
+                      value: DemoHealthScenario.timeout,
+                      child: Text('Timeout'),
+                    ),
+                  ],
+                  onChanged: state.isLoading
+                      ? null
+                      : (DemoHealthScenario? value) {
+                          if (value == null || value == scenario) return;
+                          ref.read(demoScenarioSelectionProvider.notifier).select(value);
+                          ref.invalidate(healthControllerProvider);
+                        },
+                ),
+                const SizedBox(height: 16),
                 HealthStatusCard(state: state),
                 const SizedBox(height: 24),
                 FilledButton(
-                  onPressed: state.isLoading ? null : () => ref.read(healthControllerProvider.notifier).check(),
-                  child: const Text('Check health'),
+                  onPressed: canCheck
+                      ? () {
+                          if (!ref.read(healthControllerProvider).isLoading) {
+                            ref.read(healthControllerProvider.notifier).check();
+                          }
+                        }
+                      : null,
+                  child: Text(
+                    error is AppFailure && error.isRetryable ? 'Try again' : 'Check health',
+                  ),
                 ),
+                if (error is AppFailure && !error.isRetryable)
+                  const Text(
+                    'Choose a different simulated response to continue.',
+                  ),
               ],
             ),
           ),
