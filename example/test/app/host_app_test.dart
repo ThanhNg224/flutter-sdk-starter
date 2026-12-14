@@ -20,7 +20,7 @@ void main() {
     await tester.pumpWidget(const ProviderScope(child: HostApp()));
     await tester.pumpAndSettle();
 
-    await tester.tap(find.text('Settings'));
+    await tester.tap(find.text('Diagnostics'));
     await tester.pumpAndSettle();
 
     expect(find.text('Host diagnostics'), findsOneWidget);

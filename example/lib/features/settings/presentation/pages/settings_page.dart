@@ -1,4 +1,5 @@
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:flutter_sdk_base_example/core/localization/demo_copy.dart';
 import 'package:flutter_sdk_base_example/features/settings/presentation/settings_view_data.dart';
 import 'package:flutter_sdk_base_example/features/settings/presentation/widgets/diagnostic_tile.dart';
 import 'package:material_ui/material_ui.dart';
@@ -13,17 +14,37 @@ final class SettingsPage extends ConsumerWidget {
     final SettingsViewData diagnostics = ref.watch(settingsViewDataProvider);
 
     return Scaffold(
-      appBar: AppBar(title: const Text('Settings')),
+      appBar: AppBar(
+        title: Text(demoText(context, 'Diagnostics', 'Chẩn đoán')),
+      ),
       body: SafeArea(
         child: ListView(
           padding: const EdgeInsets.all(24),
           children: <Widget>[
-            const Text('Host diagnostics'),
+            Text(
+              demoText(context, 'Host diagnostics', 'Chẩn đoán ứng dụng mẫu'),
+            ),
             const SizedBox(height: 16),
-            DiagnosticTile(label: 'Environment', value: diagnostics.environmentName),
-            DiagnosticTile(label: 'API base URL', value: diagnostics.apiBaseUrl),
-            DiagnosticTile(label: 'SDK version', value: diagnostics.sdkVersion),
-            DiagnosticTile(label: 'Transport', value: diagnostics.transportDescription),
+            DiagnosticTile(
+              label: demoText(context, 'Environment', 'Môi trường'),
+              value: diagnostics.environmentName,
+            ),
+            DiagnosticTile(
+              label: demoText(context, 'API base URL', 'URL API mô phỏng'),
+              value: diagnostics.apiBaseUrl,
+            ),
+            DiagnosticTile(
+              label: demoText(context, 'SDK version', 'Phiên bản SDK'),
+              value: diagnostics.sdkVersion,
+            ),
+            DiagnosticTile(
+              label: demoText(context, 'Transport', 'Kết nối'),
+              value: demoText(
+                context,
+                diagnostics.transportDescription,
+                'Kết nối giả, không gọi mạng',
+              ),
+            ),
           ],
         ),
       ),

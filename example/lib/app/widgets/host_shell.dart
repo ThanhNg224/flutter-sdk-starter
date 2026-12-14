@@ -1,3 +1,4 @@
+import 'package:flutter_sdk_base_example/core/localization/demo_copy.dart';
 import 'package:go_router/go_router.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -15,9 +16,15 @@ final class HostShell extends StatelessWidget {
     bottomNavigationBar: NavigationBar(
       selectedIndex: navigationShell.currentIndex,
       onDestinationSelected: navigationShell.goBranch,
-      destinations: const <NavigationDestination>[
-        NavigationDestination(icon: Icon(Icons.health_and_safety_outlined), label: 'Health'),
-        NavigationDestination(icon: Icon(Icons.settings_outlined), label: 'Settings'),
+      destinations: <NavigationDestination>[
+        NavigationDestination(
+          icon: const Icon(Icons.health_and_safety_outlined),
+          label: demoText(context, 'Health', 'Kiểm tra'),
+        ),
+        NavigationDestination(
+          icon: const Icon(Icons.settings_outlined),
+          label: demoText(context, 'Diagnostics', 'Chẩn đoán'),
+        ),
       ],
     ),
   );

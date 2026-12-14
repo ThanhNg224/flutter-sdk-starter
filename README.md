@@ -51,7 +51,7 @@ Choose the risk level in [Verification](docs/VERIFICATION.md). Local verificatio
 
 ## Run the example
 
-Run `flutter run` from `example/` on an Android/iOS device or emulator. Use `make example-build` for an Android debug build, defaulting to the device's arm64 ABI. The host integration and usage examples are retained in [Architecture](docs/ARCHITECTURE.md#installation).
+Run `flutter run` from `example/` on an Android/iOS device or emulator. Use `make example-build` for an Android debug build, defaulting to the device's arm64 ABI. The example uses a deterministic offline transport. Health lets you switch between 200, 401 and timeout without a server, and Diagnostics shows the host configuration without revealing the demo credential. The host follows the system theme and supports English and Vietnamese. The host integration and usage examples are retained in [Architecture](docs/ARCHITECTURE.md#installation).
 
 ## What CI checks
 

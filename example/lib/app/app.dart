@@ -12,6 +12,9 @@ final class HostApp extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) => MaterialApp.router(
     title: 'flutter_sdk_base example',
     theme: AppTheme.light,
+    darkTheme: AppTheme.dark,
+    localizationsDelegates: GlobalMaterialLocalizations.delegates,
+    supportedLocales: const <Locale>[Locale('en'), Locale('vi')],
     routerConfig: ref.watch(appRouterProvider),
   );
 }
