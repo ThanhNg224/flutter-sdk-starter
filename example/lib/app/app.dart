@@ -2,7 +2,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_sdk_base_example/app/router/app_router.dart';
 import 'package:flutter_sdk_base_example/core/theme/app_theme.dart';
-import 'package:material_ui/material_ui.dart';
+import 'package:material_ui/material_ui.dart' hide GlobalMaterialLocalizations;
 
 /// The root widget for the reference host application.
 final class HostApp extends ConsumerWidget {
